@@ -1,6 +1,8 @@
 name: "Rerun Failed Workflows"
 on:
-  issue_comment:
+  # Runs from the default branch, never checks out PR code, passes untrusted
+  # input only via env and checks the sender before rerunning failed jobs.
+  issue_comment: # zizmor: ignore[dangerous-triggers]
     types:
       - created
 
